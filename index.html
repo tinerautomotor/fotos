@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Fotos de su revisión · Tinerauto Motor</title>
+<meta property="og:title" content="Ver fotos de su revisión">
+<meta property="og:description" content="Tinerauto Motor">
+<meta property="og:image" content="https://rvsqufztbmmzxlajbcgs.supabase.co/functions/v1/ver?logo=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f5f7;color:#1b1f24}
+.w{max-width:760px;margin:0 auto;padding:16px}
+.hd{text-align:center;padding:18px 8px 6px}
+.logo{width:110px;height:110px;border-radius:50%;display:block;margin:0 auto}
+.hd h1{font-size:20px;margin:12px 0 8px}
+.pl{display:inline-block;background:#fff;border:2px solid #1b1f24;border-radius:8px;padding:4px 12px;font-weight:800;letter-spacing:1px}
+.card{background:#fff;border-radius:14px;padding:12px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card h2{font-size:15px;margin:2px 4px 10px}
+.card img,.card video{width:100%;border-radius:10px;display:block;background:#e5e7eb}
+.g{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:560px){.g{grid-template-columns:1fr 1fr}}
+.btn{display:block;text-align:center;margin:10px 4px 2px;padding:12px;border-radius:10px;background:#1f8f3a;color:#fff;font-weight:700;text-decoration:none}
+.ex{text-align:center;padding:34px 18px}
+.ex h1{font-size:20px;margin:16px 0 6px}
+.ex p{font-size:16px;color:#444;margin:0}
+.ft{text-align:center;padding:18px 8px 30px;color:#555;font-size:14px}
+.ft a{display:inline-block;margin:6px 10px;color:#0b57d0;font-weight:600;text-decoration:none}
+.ld{text-align:center;padding:60px 10px;color:#666}
+</style>
+</head>
+<body>
+<div class="w" id="app"><div class="ld">Cargando…</div></div>
+<script>
+(function(){
+  var API="https://rvsqufztbmmzxlajbcgs.supabase.co/functions/v1/ver";
+  var app=document.getElementById("app");
+  var code=(new URLSearchParams(location.search).get("c")||"").trim();
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function footer(site){
+    var f=el("div","ft");
+    if(site){
+      var s=(site.social||[]).filter(function(x){return x&&/^https:\/\//.test(x.url||"")});
+      if(s.length){var d=el("div");s.forEach(function(x){var a=el("a",null,x.name||x.url);a.href=x.url;a.target="_blank";a.rel="noopener";d.appendChild(a)});f.appendChild(d)}
+      var info=[site.direccion,site.telefono].filter(Boolean).join(" · ");
+      if(info)f.appendChild(el("div",null,info));
+      var n=el("div",null,site.negocio||"Tinerauto Motor");n.style.marginTop="6px";f.appendChild(n);
+    }else{var n2=el("div",null,"Tinerauto Motor");f.appendChild(n2)}
+    return f;
+  }
+  function logo(site){
+    if(site&&site.logo){var i=el("img","logo");i.src=site.logo;i.alt=site.negocio||"Tinerauto Motor";return i}
+    var d=el("div",null,(site&&site.negocio)||"Tinerauto Motor");d.style.cssText="font-size:22px;font-weight:800;text-align:center";return d;
+  }
+  function expired(site){
+    app.textContent="";
+    var c=el("div","card ex");c.appendChild(logo(site));
+    c.appendChild(el("h1",null,"Por seguridad esta sesión caducó"));
+    c.appendChild(el("p",null,"Muchas gracias por elegirnos"));
+    app.appendChild(c);app.appendChild(footer(site));
+  }
+  function isVid(n){return /\.(mp4|mov|m4v|webm)$/i.test(n||"")}
+  function isPdf(n){return /\.pdf$/i.test(n||"")}
+  function show(d){
+    app.textContent="";
+    var hd=el("div","hd");hd.appendChild(logo(d.site));hd.appendChild(el("h1",null,"Fotos de su revisión"));hd.appendChild(el("div","pl",d.plate||""));app.appendChild(hd);
+    var a4=(d.files||[]).filter(function(f){return f.kind==="a4"})[0];
+    var media=(d.files||[]).filter(function(f){return f.kind!=="a4"});
+    if(a4){
+      var c=el("div","card");c.appendChild(el("h2",null,"Resumen y presupuesto"));
+      if(isPdf(a4.name)){var b=el("a","btn","Abrir resumen y presupuesto");b.href=a4.url;b.target="_blank";b.rel="noopener";c.appendChild(b)}
+      else{var l=el("a");l.href=a4.url;l.target="_blank";l.rel="noopener";var im=el("img");im.src=a4.url;im.alt="Resumen";l.appendChild(im);c.appendChild(l)}
+      app.appendChild(c);
+    }
+    if(media.length){
+      var c2=el("div","card");c2.appendChild(el("h2",null,"Fotos y vídeos"));var g=el("div","g");
+      media.forEach(function(f){
+        if(isVid(f.name)){var v=el("video");v.src=f.url;v.controls=true;v.setAttribute("playsinline","");v.preload="metadata";g.appendChild(v)}
+        else{var a=el("a");a.href=f.url;a.target="_blank";a.rel="noopener";var i=el("img");i.src=f.url;i.loading="lazy";i.alt="Foto";a.appendChild(i);g.appendChild(a)}
+      });
+      c2.appendChild(g);app.appendChild(c2);
+    }else if(!a4){var c3=el("div","card ex");c3.appendChild(el("p",null,"Todavía no hay fotos disponibles."));app.appendChild(c3)}
+    app.appendChild(footer(d.site));
+  }
+  if(!/^[a-f0-9]{48}$/.test(code)){
+    fetch(API+"?c=x").then(function(r){return r.json()}).then(function(d){expired(d.site)}).catch(function(){expired(null)});
+    return;
+  }
+  fetch(API+"?c="+code).then(function(r){return r.json()}).then(function(d){
+    if(d&&d.state==="ok")show(d);else expired(d&&d.site);
+  }).catch(function(){
+    app.textContent="";
+    var c=el("div","card ex");c.appendChild(el("p",null,"No se pudo cargar. Inténtelo de nuevo en un momento."));app.appendChild(c);app.appendChild(footer(null));
+  });
+})();
+</script>
+</body>
+</html>
