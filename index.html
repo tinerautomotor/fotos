@@ -53,10 +53,13 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
 .thx b{color:var(--g)}
 .neg{margin-top:12px;color:#8e9a89;font-size:13px}
 .ld{text-align:center;padding:70px 10px;color:#667}
-.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:9}
+.lb{position:fixed;inset:0;background:#000;display:none;align-items:center;justify-content:center;z-index:9}
 .lb.on{display:flex}
-.lb img{max-width:96vw;max-height:88vh;border-radius:8px}
-.lb button{position:absolute;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:26px;cursor:pointer}
+.trk{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}
+.trk::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;width:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.sl img{max-width:94vw;max-height:84vh;border-radius:8px;user-select:none;-webkit-user-drag:none}
+.lb button{position:absolute;z-index:2;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:26px;cursor:pointer}
 .lb .x{top:14px;right:14px}.lb .p{left:10px;top:50%}.lb .n{right:10px;top:50%}
 .lb .c{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#ddd;font-size:14px}
 @media(max-width:520px){.lk{padding:9px 4px;gap:4px;border-radius:12px}.lk svg{flex-basis:24px;width:24px;height:24px}.lk .t1{font-size:13px}.lk .t2{font-size:10.500px}.sb{gap:8px}}
@@ -64,7 +67,7 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
 </head>
 <body>
 <div id="app"><div class="ld">Cargando…</div></div>
-<div class="lb" id="lb"><button class="x" aria-label="Cerrar">×</button><button class="p" aria-label="Anterior">‹</button><img id="lbi" alt="Foto"><button class="n" aria-label="Siguiente">›</button><div class="c" id="lbc"></div></div>
+<div class="lb" id="lb"><button class="x" aria-label="Cerrar">×</button><button class="p" aria-label="Anterior">‹</button><div class="trk" id="trk"></div><button class="n" aria-label="Siguiente">›</button><div class="c" id="lbc"></div></div>
 <script>
 (function(){
   var API="https://rvsqufztbmmzxlajbcgs.supabase.co/functions/v1/ver";
@@ -107,16 +110,20 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
   }
   function isVid(n){return /\.(mp4|mov|m4v|webm)$/i.test(n||"")}
   function isPdf(n){return /\.pdf$/i.test(n||"")}
-  var imgs=[],cur=0,lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc");
-  function open(i){cur=i;lbi.src=imgs[i];lbc.textContent=(i+1)+" / "+imgs.length;lb.classList.add("on")}
-  function step(d){if(!imgs.length)return;open((cur+d+imgs.length)%imgs.length)}
-  lb.querySelector(".x").onclick=function(){lb.classList.remove("on")};
+  var imgs=[],cur=0,built=false,lb=document.getElementById("lb"),trk=document.getElementById("trk"),lbc=document.getElementById("lbc");
+  function build(){trk.textContent="";imgs.forEach(function(u){var s=el("div","sl");var i=el("img");i.src=u;i.alt="Foto";i.draggable=false;s.appendChild(i);trk.appendChild(s)});built=true}
+  function lab(){lbc.textContent=(cur+1)+" / "+imgs.length}
+  function go(i,smooth){cur=i;trk.style.scrollBehavior=smooth?"smooth":"auto";trk.scrollLeft=i*trk.clientWidth;lab()}
+  function open(i){if(!built)build();lb.classList.add("on");go(i,false)}
+  function step(d){if(!imgs.length)return;go(Math.max(0,Math.min(imgs.length-1,cur+d)),true)}
+  function close(){lb.classList.remove("on")}
+  var st=null;trk.addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(function(){var i=Math.round(trk.scrollLeft/trk.clientWidth);if(i!==cur&&i>=0&&i<imgs.length){cur=i;lab()}},60)});
+  lb.querySelector(".x").onclick=close;
   lb.querySelector(".p").onclick=function(){step(-1)};
   lb.querySelector(".n").onclick=function(){step(1)};
-  lb.addEventListener("click",function(e){if(e.target===lb)lb.classList.remove("on")});
-  document.addEventListener("keydown",function(e){if(!lb.classList.contains("on"))return;if(e.key==="Escape")lb.classList.remove("on");if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
-  var tx=null;lb.addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});
-  lb.addEventListener("touchend",function(e){if(tx==null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)step(d>0?-1:1);tx=null});
+  lb.addEventListener("click",function(e){if(e.target===lb||e.target===trk||e.target.className==="sl")close()});
+  document.addEventListener("keydown",function(e){if(!lb.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+  window.addEventListener("resize",function(){if(lb.classList.contains("on"))go(cur,false)});
   function show(d){
     app.textContent="";
     var top=el("div","top");top.appendChild(logo(d.site));top.appendChild(el("h1",null,"Fotos de su revisión"));top.appendChild(el("p",null,"Revisión de su vehículo en nuestro taller"));
