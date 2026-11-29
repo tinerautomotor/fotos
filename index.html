@@ -55,10 +55,10 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
 .ld{text-align:center;padding:70px 10px;color:#667}
 .lb{position:fixed;inset:0;background:#000;display:none;align-items:center;justify-content:center;z-index:9}
 .lb.on{display:flex}
-.trk{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}
+.trk{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain;gap:14px;padding:0 9%;box-sizing:border-box}
 .trk::-webkit-scrollbar{display:none}
-.sl{flex:0 0 100%;width:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
-.sl img{max-width:94vw;max-height:84vh;border-radius:8px;user-select:none;-webkit-user-drag:none}
+.sl{flex:0 0 82%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.sl img{width:100%;max-height:80vh;object-fit:contain;border-radius:10px;user-select:none;-webkit-user-drag:none}
 .lb button{position:absolute;z-index:2;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:26px;cursor:pointer}
 .lb .x{top:14px;right:14px}.lb .p{left:10px;top:50%}.lb .n{right:10px;top:50%}
 .lb .c{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#ddd;font-size:14px}
@@ -113,11 +113,13 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
   var imgs=[],cur=0,built=false,lb=document.getElementById("lb"),trk=document.getElementById("trk"),lbc=document.getElementById("lbc");
   function build(){trk.textContent="";imgs.forEach(function(u){var s=el("div","sl");var i=el("img");i.src=u;i.alt="Foto";i.draggable=false;s.appendChild(i);trk.appendChild(s)});built=true}
   function lab(){lbc.textContent=(cur+1)+" / "+imgs.length}
-  function go(i,smooth){cur=i;trk.style.scrollBehavior=smooth?"smooth":"auto";trk.scrollLeft=i*trk.clientWidth;lab()}
+  function pos(i){var e=trk.children[i];return e?e.offsetLeft-(trk.clientWidth-e.offsetWidth)/2:0}
+  function near(){var m=trk.scrollLeft,b=0,d=1e9;for(var k=0;k<trk.children.length;k++){var x=Math.abs(pos(k)-m);if(x<d){d=x;b=k}}return b}
+  function go(i,smooth){cur=i;trk.style.scrollBehavior=smooth?"smooth":"auto";trk.scrollLeft=pos(i);lab()}
   function open(i){if(!built)build();lb.classList.add("on");go(i,false)}
   function step(d){if(!imgs.length)return;go(Math.max(0,Math.min(imgs.length-1,cur+d)),true)}
   function close(){lb.classList.remove("on")}
-  var st=null;trk.addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(function(){var i=Math.round(trk.scrollLeft/trk.clientWidth);if(i!==cur&&i>=0&&i<imgs.length){cur=i;lab()}},60)});
+  var st=null;trk.addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(function(){var i=near();if(i!==cur&&i>=0&&i<imgs.length){cur=i;lab()}},60)});
   lb.querySelector(".x").onclick=close;
   lb.querySelector(".p").onclick=function(){step(-1)};
   lb.querySelector(".n").onclick=function(){step(1)};
