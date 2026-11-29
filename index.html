@@ -7,8 +7,11 @@
 <meta name="theme-color" content="#0b0d0c">
 <title>Fotos de su revisión · Tinerauto Motor</title>
 <meta property="og:title" content="Ver fotos de su revisión">
-<meta property="og:description" content="Tinerauto Motor">
-<meta property="og:image" content="https://tinerautomotor.github.io/fotos/logo.jpg">
+<meta property="og:description" content="Toque para ver las fotos de su revisión · Tinerauto Motor">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tinerautomotor.github.io/fotos/og.jpg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
 <style>
 :root{--g:#7ac142;--g2:#4f9a1f;--bg:#0b0d0c;--card:#fff;--tx:#14181a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -162,7 +165,7 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
     }else if(!a4){var c3=el("div","card");c3.appendChild(el("p",null,"Todavía no hay fotos disponibles."));w.appendChild(c3)}
     app.appendChild(w);app.appendChild(links(d.site));
   }
-  if(!/^[a-f0-9]{48}$/.test(code)){
+  if(!/^[a-z0-9]{8,48}$/.test(code)){
     fetch(API+"?c=x").then(function(r){return r.json()}).then(function(d){expired(d.site)}).catch(function(){expired(null)});
     return;
   }
