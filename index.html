@@ -4,83 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0d0c">
 <title>Fotos de su revisión · Tinerauto Motor</title>
 <meta property="og:title" content="Ver fotos de su revisión">
 <meta property="og:description" content="Tinerauto Motor">
 <meta property="og:image" content="https://tinerautomotor.github.io/fotos/logo.jpg">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f5f7;color:#1b1f24}
-.w{max-width:760px;margin:0 auto;padding:16px}
-.hd{text-align:center;padding:18px 8px 6px}
-.logo,.card img.logo{width:110px;height:110px;border-radius:50%;display:block;margin:0 auto;object-fit:cover}
-.hd h1{font-size:20px;margin:12px 0 8px}
-.pl{display:inline-block;background:#fff;border:2px solid #1b1f24;border-radius:8px;padding:4px 12px;font-weight:800;letter-spacing:1px}
-.card{background:#fff;border-radius:14px;padding:12px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.card h2{font-size:15px;margin:2px 4px 10px}
-.card img,.card video{width:100%;border-radius:10px;display:block;background:#e5e7eb}
-.g{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:560px){.g{grid-template-columns:1fr 1fr}}
-.btn{display:block;text-align:center;margin:10px 4px 2px;padding:12px;border-radius:10px;background:#1f8f3a;color:#fff;font-weight:700;text-decoration:none}
-.ex{text-align:center;padding:34px 18px}
-.ex h1{font-size:20px;margin:16px 0 6px}
-.ex p{font-size:16px;color:#444;margin:0}
-.ft{text-align:center;padding:18px 8px 30px;color:#555;font-size:14px}
-.ft a{display:inline-block;margin:6px 10px;color:#0b57d0;font-weight:600;text-decoration:none}
-.ld{text-align:center;padding:60px 10px;color:#666}
+:root{--g:#7ac142;--g2:#4f9a1f;--bg:#0b0d0c;--card:#fff;--tx:#14181a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef1ee;color:var(--tx)}
+.top{background:radial-gradient(120% 140% at 50% 0%,#1d2a17 0%,#0b0d0c 62%);color:#fff;text-align:center;padding:30px 16px 54px;position:relative}
+.top:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,transparent,var(--g),transparent)}
+.logo{width:116px;height:116px;border-radius:50%;display:block;margin:0 auto;object-fit:cover;box-shadow:0 0 0 4px rgba(122,193,66,.35),0 8px 28px rgba(0,0,0,.5)}
+.top h1{font-size:25px;margin:18px 0 4px;letter-spacing:.2px}
+.top p{margin:0 0 16px;color:#b9c4b4;font-size:15px}
+.plate{display:inline-flex;align-items:stretch;background:#fff;color:#111;border:3px solid #111;border-radius:10px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.plate b{background:#0b3d91;color:#fff;font-size:12px;padding:6px 7px;display:flex;align-items:flex-end;font-weight:700}
+.plate span{font-size:27px;font-weight:800;letter-spacing:3px;padding:3px 16px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.w{max-width:760px;margin:-30px auto 0;padding:0 14px 8px;position:relative}
+.card{background:var(--card);border-radius:20px;padding:14px;margin:0 0 16px;box-shadow:0 6px 22px rgba(10,30,10,.12)}
+.card h2{display:flex;align-items:center;gap:10px;font-size:17px;margin:2px 4px 12px}
+.card h2:before{content:"";width:5px;height:22px;border-radius:3px;background:linear-gradient(var(--g),var(--g2))}
+.card h2 small{margin-left:auto;font-weight:600;color:#6b7a66;font-size:13px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:620px){.g{grid-template-columns:1fr 1fr 1fr}}
+.g a,.g video{display:block;border-radius:14px;overflow:hidden;background:#dfe5dc;aspect-ratio:4/3}
+.g img,.g video{width:100%;height:100%;object-fit:cover;display:block}
+.hoja img{width:100%;border-radius:12px;display:block;background:#e5e7eb}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;margin:6px 2px 2px;padding:15px;border-radius:14px;background:linear-gradient(var(--g),var(--g2));color:#fff;font-weight:800;font-size:17px;text-decoration:none}
+.ex{text-align:center;padding:30px 18px 26px}
+.ex .logo{margin-bottom:6px}
+.ex h1{font-size:23px;margin:18px 0 8px}
+.ex p{font-size:18px;color:#46523f;margin:0}
+.social{background:var(--bg);color:#fff;padding:30px 16px 34px;margin-top:10px;text-align:center}
+.social h3{margin:0 0 4px;font-size:22px}
+.social .s2{color:#b9c4b4;font-size:15px;margin:0 0 18px}
+.sb{max-width:460px;margin:0 auto}
+.lk{display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;border-radius:16px;padding:14px 16px;margin:0 0 12px;color:#fff;font-weight:700}
+.lk svg{flex:0 0 46px;width:46px;height:46px}
+.lk .t1{font-size:20px;line-height:1.15}
+.lk .t2{font-size:14px;font-weight:500;opacity:.92;margin-top:3px}
+.ig{background:linear-gradient(45deg,#f09433,#e6683c 28%,#dc2743 55%,#cc2366 75%,#7a3fc0)}
+.mp{background:#fff;color:#14181a}
+.mp .t2{color:#5a6670;opacity:1}
+.ot{background:#1f2a1b;color:#fff}
+.thx{margin:22px 0 0;font-size:15px;color:#cfe3c2}
+.thx b{color:var(--g)}
+.neg{margin-top:12px;color:#8e9a89;font-size:13px}
+.ld{text-align:center;padding:70px 10px;color:#667}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:9}
+.lb.on{display:flex}
+.lb img{max-width:96vw;max-height:88vh;border-radius:8px}
+.lb button{position:absolute;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:26px;cursor:pointer}
+.lb .x{top:14px;right:14px}.lb .p{left:10px;top:50%}.lb .n{right:10px;top:50%}
+.lb .c{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#ddd;font-size:14px}
 </style>
 </head>
 <body>
-<div class="w" id="app"><div class="ld">Cargando…</div></div>
+<div id="app"><div class="ld">Cargando…</div></div>
+<div class="lb" id="lb"><button class="x" aria-label="Cerrar">×</button><button class="p" aria-label="Anterior">‹</button><img id="lbi" alt="Foto"><button class="n" aria-label="Siguiente">›</button><div class="c" id="lbc"></div></div>
 <script>
 (function(){
   var API="https://rvsqufztbmmzxlajbcgs.supabase.co/functions/v1/ver";
   var app=document.getElementById("app");
   var code=(new URLSearchParams(location.search).get("c")||"").trim();
+  var NS="http://www.w3.org/2000/svg";
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-  function footer(site){
-    var f=el("div","ft");
-    if(site){
-      var s=(site.social||[]).filter(function(x){return x&&/^https:\/\//.test(x.url||"")});
-      if(s.length){var d=el("div");s.forEach(function(x){var a=el("a",null,x.name||x.url);a.href=x.url;a.target="_blank";a.rel="noopener";d.appendChild(a)});f.appendChild(d)}
-      var info=[site.direccion,site.telefono].filter(Boolean).join(" · ");
-      if(info)f.appendChild(el("div",null,info));
-      var n=el("div",null,site.negocio||"Tinerauto Motor");n.style.marginTop="6px";f.appendChild(n);
-    }else{var n2=el("div",null,"Tinerauto Motor");f.appendChild(n2)}
-    return f;
-  }
-  function logo(site){
-    var i=el("img","logo");i.src="logo.jpg";i.alt=(site&&site.negocio)||"Tinerauto Motor";return i;
+  function svg(html){var s=document.createElementNS(NS,"svg");s.setAttribute("viewBox","0 0 48 48");s.setAttribute("aria-hidden","true");s.innerHTML=html;return s}
+  var ICO={
+    ig:'<rect x="7" y="7" width="34" height="34" rx="10" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="33.5" cy="14.5" r="2.4" fill="#fff"/>',
+    mp:'<path d="M24 3C15.7 3 9 9.6 9 17.8 9 28.6 24 45 24 45s15-16.4 15-27.2C39 9.6 32.3 3 24 3z" fill="#ea4335"/><path d="M24 3C15.7 3 9 9.6 9 17.8c0 2 .5 4 1.3 6L24 12z" fill="#c5221f"/><circle cx="24" cy="18" r="6.200" fill="#fff"/>',
+    ot:'<circle cx="24" cy="24" r="17" fill="none" stroke="#7ac142" stroke-width="3.400"/><path d="M14 24h20M24 14c5 5 5 15 0 20M24 14c-5 5-5 15 0 20" fill="none" stroke="#7ac142" stroke-width="3"/>'
+  };
+  function logo(site){var i=el("img","logo");i.src="logo.jpg";i.alt=(site&&site.negocio)||"Tinerauto Motor";return i}
+  function links(site){
+    var s=(site&&site.social||[]).filter(function(x){return x&&/^https:\/\//.test(x.url||"")});
+    var box=el("div","social");
+    box.appendChild(el("h3",null,"Gracias por confiar en nosotros"));
+    box.appendChild(el("p","s2","Síguenos y encuéntranos fácilmente"));
+    var sb=el("div","sb");
+    s.forEach(function(x){
+      var u=x.url,a=el("a","lk");a.href=u;a.target="_blank";a.rel="noopener";
+      var t=el("div");
+      if(/instagram\.com/i.test(u)){a.classList.add("ig");a.appendChild(svg(ICO.ig));t.appendChild(el("div","t1","Síguenos en Instagram"));t.appendChild(el("div","t2","Mira nuestros trabajos y novedades"))}
+      else if(/google|goo\.gl|maps/i.test(u)){a.classList.add("mp");a.appendChild(svg(ICO.mp));t.appendChild(el("div","t1","Cómo llegar al taller"));t.appendChild(el("div","t2","Ábrelo en Google Maps y te guiamos"))}
+      else{a.classList.add("ot");a.appendChild(svg(ICO.ot));t.appendChild(el("div","t1",x.name||"Más información"))}
+      a.appendChild(t);sb.appendChild(a);
+    });
+    box.appendChild(sb);
+    var info=[site&&site.direccion,site&&site.telefono].filter(Boolean).join(" · ");
+    var thx=el("p","thx");thx.innerHTML="";var b=el("b",null,(site&&site.negocio)||"Tinerauto Motor");thx.appendChild(document.createTextNode("Un saludo del equipo de "));thx.appendChild(b);box.appendChild(thx);
+    if(info)box.appendChild(el("div","neg",info));
+    return box;
   }
   function expired(site){
     app.textContent="";
-    var c=el("div","card ex");c.appendChild(logo(site));
-    c.appendChild(el("h1",null,"Por seguridad esta sesión caducó"));
-    c.appendChild(el("p",null,"Muchas gracias por elegirnos"));
-    app.appendChild(c);app.appendChild(footer(site));
+    var top=el("div","top");top.style.paddingBottom="34px";top.appendChild(logo(site));top.appendChild(el("h1",null,"Por seguridad esta sesión caducó"));var p=el("p",null,"Muchas gracias por elegirnos");p.style.fontSize="18px";p.style.margin="0";top.appendChild(p);
+    document.body.style.background="#0b0d0c";var lk=links(site);lk.style.marginTop="0";app.appendChild(top);app.appendChild(lk);
   }
   function isVid(n){return /\.(mp4|mov|m4v|webm)$/i.test(n||"")}
   function isPdf(n){return /\.pdf$/i.test(n||"")}
+  var imgs=[],cur=0,lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc");
+  function open(i){cur=i;lbi.src=imgs[i];lbc.textContent=(i+1)+" / "+imgs.length;lb.classList.add("on")}
+  function step(d){if(!imgs.length)return;open((cur+d+imgs.length)%imgs.length)}
+  lb.querySelector(".x").onclick=function(){lb.classList.remove("on")};
+  lb.querySelector(".p").onclick=function(){step(-1)};
+  lb.querySelector(".n").onclick=function(){step(1)};
+  lb.addEventListener("click",function(e){if(e.target===lb)lb.classList.remove("on")});
+  document.addEventListener("keydown",function(e){if(!lb.classList.contains("on"))return;if(e.key==="Escape")lb.classList.remove("on");if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+  var tx=null;lb.addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener("touchend",function(e){if(tx==null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)step(d>0?-1:1);tx=null});
   function show(d){
     app.textContent="";
-    var hd=el("div","hd");hd.appendChild(logo(d.site));hd.appendChild(el("h1",null,"Fotos de su revisión"));hd.appendChild(el("div","pl",d.plate||""));app.appendChild(hd);
+    var top=el("div","top");top.appendChild(logo(d.site));top.appendChild(el("h1",null,"Fotos de su revisión"));top.appendChild(el("p",null,"Revisión de su vehículo en nuestro taller"));
+    var pl=el("div","plate");pl.appendChild(el("b",null,"E"));pl.appendChild(el("span",null,d.plate||""));top.appendChild(pl);app.appendChild(top);
+    var w=el("div","w");
     var a4=(d.files||[]).filter(function(f){return f.kind==="a4"})[0];
     var media=(d.files||[]).filter(function(f){return f.kind!=="a4"});
     if(a4){
-      var c=el("div","card");c.appendChild(el("h2",null,"Resumen y presupuesto"));
-      if(isPdf(a4.name)){var b=el("a","btn","Abrir resumen y presupuesto");b.href=a4.url;b.target="_blank";b.rel="noopener";c.appendChild(b)}
+      var c=el("div","card hoja");c.appendChild(el("h2",null,"Resumen y presupuesto"));
+      if(isPdf(a4.name)){var b=el("a","btn","📄 Abrir resumen y presupuesto");b.href=a4.url;b.target="_blank";b.rel="noopener";c.appendChild(b)}
       else{var l=el("a");l.href=a4.url;l.target="_blank";l.rel="noopener";var im=el("img");im.src=a4.url;im.alt="Resumen";l.appendChild(im);c.appendChild(l)}
-      app.appendChild(c);
+      w.appendChild(c);
     }
     if(media.length){
-      var c2=el("div","card");c2.appendChild(el("h2",null,"Fotos y vídeos"));var g=el("div","g");
+      var c2=el("div","card"),h=el("h2",null,"Fotos y vídeos");var nf=media.filter(function(f){return !isVid(f.name)}).length;h.appendChild(el("small",null,media.length+(media.length===1?" archivo":" archivos")));c2.appendChild(h);
+      var g=el("div","g");imgs=[];
       media.forEach(function(f){
         if(isVid(f.name)){var v=el("video");v.src=f.url;v.controls=true;v.setAttribute("playsinline","");v.preload="metadata";g.appendChild(v)}
-        else{var a=el("a");a.href=f.url;a.target="_blank";a.rel="noopener";var i=el("img");i.src=f.url;i.loading="lazy";i.alt="Foto";a.appendChild(i);g.appendChild(a)}
+        else{var idx=imgs.length;imgs.push(f.url);var a=el("a");a.href=f.url;a.addEventListener("click",function(e){e.preventDefault();open(idx)});var i=el("img");i.src=f.url;i.loading="lazy";i.alt="Foto";a.appendChild(i);g.appendChild(a)}
       });
-      c2.appendChild(g);app.appendChild(c2);
-    }else if(!a4){var c3=el("div","card ex");c3.appendChild(el("p",null,"Todavía no hay fotos disponibles."));app.appendChild(c3)}
-    app.appendChild(footer(d.site));
+      c2.appendChild(g);w.appendChild(c2);
+    }else if(!a4){var c3=el("div","card");c3.appendChild(el("p",null,"Todavía no hay fotos disponibles."));w.appendChild(c3)}
+    app.appendChild(w);app.appendChild(links(d.site));
   }
   if(!/^[a-f0-9]{48}$/.test(code)){
     fetch(API+"?c=x").then(function(r){return r.json()}).then(function(d){expired(d.site)}).catch(function(){expired(null)});
@@ -89,8 +145,7 @@ body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;bac
   fetch(API+"?c="+code).then(function(r){return r.json()}).then(function(d){
     if(d&&d.state==="ok")show(d);else expired(d&&d.site);
   }).catch(function(){
-    app.textContent="";
-    var c=el("div","card ex");c.appendChild(el("p",null,"No se pudo cargar. Inténtelo de nuevo en un momento."));app.appendChild(c);app.appendChild(footer(null));
+    app.textContent="";var c=el("div","card");c.style.margin="30px 14px";c.appendChild(el("p",null,"No se pudo cargar. Inténtelo de nuevo en un momento."));app.appendChild(c);
   });
 })();
 </script>
