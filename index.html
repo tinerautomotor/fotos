@@ -72,6 +72,26 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
 .ga.off{opacity:0;pointer-events:none}
 .gp{left:8px}.gn{right:8px}
 @media(hover:hover) and (pointer:fine){.ga{display:block}}
+.pb{position:fixed;right:14px;bottom:16px;z-index:8;border:0;border-radius:999px;padding:13px 18px;font-weight:800;font-size:15px;font-family:inherit;line-height:1.1;color:#fff;background:linear-gradient(135deg,#f6b21a,#e4571b);box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer;display:flex;align-items:center;gap:8px;animation:pbp 2.2s ease-in-out infinite}
+.pb.ok{background:linear-gradient(135deg,#7ac142,#4f9a1f);animation:none}
+@keyframes pbp{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.ps{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
+.ps.on{display:flex}
+.pc{background:#fff;color:var(--tx);width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:22px 20px 26px;position:relative;max-height:92vh;overflow:auto}
+.pc h3{margin:0 0 4px;font-size:22px}
+.pc .sub{color:#46523f;font-size:15px;margin:0 0 14px}
+.pc .big{font-size:42px;font-weight:900;color:#e4571b;margin:2px 0}
+.pc .st{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
+.pc .st>div:last-child{flex:1;min-width:0}
+.pc .n{flex:0 0 30px;height:30px;border-radius:50%;background:#14181a;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pc .st b{display:block;font-size:16px;margin-bottom:6px}
+.pc .a{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:16px;font-family:inherit;line-height:1.1;color:#fff;text-align:center;text-decoration:none;cursor:pointer}
+.pc .a.ig{background:linear-gradient(45deg,#f09433,#dc2743 55%,#7a3fc0)}
+.pc .a.go{background:linear-gradient(var(--g),var(--g2))}
+.pc .a[disabled]{opacity:.45}
+.pc .x{position:absolute;right:12px;top:10px;border:0;background:#eef0ec;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}
+.pc .ok{background:#eef8e6;border:2px solid var(--g);border-radius:14px;padding:14px;margin:12px 0;font-size:16px}
+.pc .lg{font-size:12.5px;color:#6b7a66;margin-top:10px}
 </style>
 </head>
 <body>
@@ -135,6 +155,42 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
   lb.addEventListener("click",function(e){if(e.target===lb||e.target===trk||e.target.className==="sl")close()});
   document.addEventListener("keydown",function(e){if(!lb.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
   window.addEventListener("resize",function(){if(lb.classList.contains("on"))go(cur,false)});
+  function promo(d){
+    var p=d.promo||{};if(p.state!=="offer"&&p.state!=="claimed")return;
+    var site=d.site||{},ig="";(site.social||[]).forEach(function(x){if(!ig&&/instagram\.com/i.test(x.url||""))ig=x.url});
+    var amt=p.amount||10,plate=p.plate||d.plate||"";
+    var b=el("button","pb"),ps=el("div","ps"),pc=el("div","pc");ps.appendChild(pc);
+    function fd(t){try{return new Date(t).toLocaleDateString("es-ES",{day:"2-digit",month:"2-digit",year:"numeric"})}catch(_){return""}}
+    function done(until){
+      b.className="pb ok";b.textContent="🎁 Descuento reclamado ✔";pc.textContent="";
+      var x=el("button","x","×");x.onclick=function(){ps.classList.remove("on")};pc.appendChild(x);
+      pc.appendChild(el("h3",null,"¡Listo! 🎉"));
+      var o=el("div","ok");o.appendChild(document.createTextNode("En tu próxima visita al taller tendrás automáticamente "));var bb=el("b",null,amt+" € de descuento");o.appendChild(bb);o.appendChild(document.createTextNode(" asociados a la matrícula "));o.appendChild(el("b",null,plate));o.appendChild(document.createTextNode("."));pc.appendChild(o);
+      if(until)pc.appendChild(el("p","sub","Válido hasta el "+fd(until)+"."));
+      pc.appendChild(el("div","lg","Descuento no acumulable, único para esta matrícula. Se aplica en tu próxima orden de trabajo."));
+    }
+    function offer(){
+      b.className="pb";b.textContent="🎁 Reclama "+amt+" € de descuento";pc.textContent="";
+      var x=el("button","x","×");x.onclick=function(){ps.classList.remove("on")};pc.appendChild(x);
+      pc.appendChild(el("h3",null,"Reclama tu descuento"));
+      pc.appendChild(el("div","big",amt+" €"));
+      pc.appendChild(el("p","sub","Para tu próxima visita al taller · Solo para la matrícula "+plate));
+      var go=el("button","a go","✅ Ya lo hice");go.disabled=!!ig;
+      if(ig){
+        var s1=el("div","st"),n1=el("div","n","1"),t1=el("div");t1.appendChild(el("b",null,"Síguenos en Instagram"));
+        var a=el("a","a ig","Abrir Instagram");a.href=ig;a.target="_blank";a.rel="noopener";a.addEventListener("click",function(){go.disabled=false});
+        t1.appendChild(a);s1.appendChild(n1);s1.appendChild(t1);pc.appendChild(s1);
+      }
+      var s2=el("div","st"),n2=el("div","n",ig?"2":"1"),t2=el("div");t2.appendChild(el("b",null,ig?"Vuelve aquí y pulsa":"Pulsa para reclamar"));t2.appendChild(go);s2.appendChild(n2);s2.appendChild(t2);pc.appendChild(s2);
+      var msg=el("div","lg","Descuento no acumulable. Válido 12 meses desde que lo reclamas.");pc.appendChild(msg);
+      go.onclick=function(){go.disabled=true;go.textContent="Un momento…";
+        fetch(API+"?c="+encodeURIComponent(code)+"&claim=1").then(function(r){return r.json()}).then(function(j){var q=j&&j.promo||{};if(q.state==="claimed"){done(q.until)}else{go.textContent="No se pudo reclamar";msg.textContent="Este descuento ya no está disponible."}}).catch(function(){go.disabled=false;go.textContent="Reintentar";msg.textContent="No hay conexión. Inténtalo de nuevo."})};
+    }
+    b.onclick=function(){ps.classList.add("on")};
+    ps.addEventListener("click",function(e){if(e.target===ps)ps.classList.remove("on")});
+    if(p.state==="claimed")done(p.until);else offer();
+    document.body.appendChild(b);document.body.appendChild(ps);
+  }
   function show(d){
     app.textContent="";
     var top=el("div","top");top.appendChild(logo(d.site));top.appendChild(el("h1",null,"Fotos de su revisión"));top.appendChild(el("p",null,"Revisión de su vehículo en nuestro taller"));
@@ -163,7 +219,7 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
       wr.appendChild(bp);wr.appendChild(bn);
       c2.appendChild(wr);w.appendChild(c2);
     }else if(!a4){var c3=el("div","card");c3.appendChild(el("p",null,"Todavía no hay fotos disponibles."));w.appendChild(c3)}
-    app.appendChild(w);app.appendChild(links(d.site));
+    app.appendChild(w);app.appendChild(links(d.site));try{promo(d)}catch(_){}
   }
   if(!/^[a-z0-9]{8,48}$/.test(code)){
     fetch(API+"?c=x").then(function(r){return r.json()}).then(function(d){expired(d.site)}).catch(function(){expired(null)});
