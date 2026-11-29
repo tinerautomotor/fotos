@@ -7,7 +7,7 @@
 <title>Fotos de su revisión · Tinerauto Motor</title>
 <meta property="og:title" content="Ver fotos de su revisión">
 <meta property="og:description" content="Tinerauto Motor">
-<meta property="og:image" content="https://rvsqufztbmmzxlajbcgs.supabase.co/functions/v1/ver?logo=1">
+<meta property="og:image" content="https://tinerautomotor.github.io/fotos/logo.jpg">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f5f7;color:#1b1f24}
@@ -50,8 +50,7 @@ body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;bac
     return f;
   }
   function logo(site){
-    if(site&&site.logo){var i=el("img","logo");i.src=site.logo;i.alt=site.negocio||"Tinerauto Motor";return i}
-    var d=el("div",null,(site&&site.negocio)||"Tinerauto Motor");d.style.cssText="font-size:22px;font-weight:800;text-align:center";return d;
+    var i=el("img","logo");i.src="logo.jpg";i.alt=(site&&site.negocio)||"Tinerauto Motor";return i;
   }
   function expired(site){
     app.textContent="";
