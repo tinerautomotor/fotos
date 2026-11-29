@@ -63,6 +63,12 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
 .lb .x{top:14px;right:14px}.lb .p{left:10px;top:50%}.lb .n{right:10px;top:50%}
 .lb .c{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#ddd;font-size:14px}
 @media(max-width:520px){.lk{padding:9px 4px;gap:4px;border-radius:12px}.lk svg{flex-basis:24px;width:24px;height:24px}.lk .t1{font-size:13px}.lk .t2{font-size:10.500px}.sb{gap:8px}}
+.gw{position:relative}
+.ga{display:none;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,28,18,.72);color:#fff;font-size:28px;line-height:1;cursor:pointer;z-index:2;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.ga:hover{background:rgba(20,28,18,.9)}
+.ga.off{opacity:0;pointer-events:none}
+.gp{left:8px}.gn{right:8px}
+@media(hover:hover) and (pointer:fine){.ga{display:block}}
 </style>
 </head>
 <body>
@@ -146,7 +152,13 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
         if(isVid(f.name)){var v=el("video");v.src=f.url;v.controls=true;v.setAttribute("playsinline","");v.preload="metadata";g.appendChild(v)}
         else{var idx=imgs.length;imgs.push(f.url);var a=el("a");a.href=f.url;a.addEventListener("click",function(e){e.preventDefault();open(idx)});var i=el("img");i.src=f.url;i.loading="lazy";i.alt="Foto";a.appendChild(i);g.appendChild(a)}
       });
-      c2.appendChild(g);w.appendChild(c2);
+      var wr=el("div","gw");wr.appendChild(g);
+      var bp=el("button","ga gp","‹"),bn=el("button","ga gn","›");bp.type=bn.type="button";bp.setAttribute("aria-label","Anterior");bn.setAttribute("aria-label","Siguiente");
+      function gstep(d){var k=g.children[0];if(!k)return;g.scrollBy({left:d*(k.offsetWidth+12),behavior:"smooth"})}
+      function gedge(){bp.classList.toggle("off",g.scrollLeft<4);bn.classList.toggle("off",g.scrollLeft+g.clientWidth>=g.scrollWidth-4)}
+      bp.onclick=function(){gstep(-1)};bn.onclick=function(){gstep(1)};g.addEventListener("scroll",gedge);setTimeout(gedge,50);window.addEventListener("resize",gedge);
+      wr.appendChild(bp);wr.appendChild(bn);
+      c2.appendChild(wr);w.appendChild(c2);
     }else if(!a4){var c3=el("div","card");c3.appendChild(el("p",null,"Todavía no hay fotos disponibles."));w.appendChild(c3)}
     app.appendChild(w);app.appendChild(links(d.site));
   }
