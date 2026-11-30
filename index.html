@@ -72,9 +72,15 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
 .ga.off{opacity:0;pointer-events:none}
 .gp{left:8px}.gn{right:8px}
 @media(hover:hover) and (pointer:fine){.ga{display:block}}
-.pb{position:fixed;right:14px;bottom:16px;z-index:8;border:0;border-radius:999px;padding:13px 18px;font-weight:800;font-size:15px;font-family:inherit;line-height:1.1;color:#fff;background:linear-gradient(135deg,#f6b21a,#e4571b);box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer;display:flex;align-items:center;gap:8px;animation:pbp 2.2s ease-in-out infinite}
-.pb.ok{background:linear-gradient(135deg,#7ac142,#4f9a1f);animation:none}
-@keyframes pbp{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.pb{position:fixed;right:14px;bottom:16px;z-index:8;border:2px solid rgba(255,255,255,.9);border-radius:999px;padding:17px 24px;font-weight:900;font-size:18px;font-family:inherit;line-height:1.1;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);background:linear-gradient(135deg,#ffc83a,#f0731d 55%,#e4361b);box-shadow:0 0 0 0 rgba(246,178,26,.6),0 10px 28px rgba(0,0,0,.45);cursor:pointer;display:flex;align-items:center;gap:10px;overflow:hidden;max-width:calc(100vw - 28px);animation:pbp 2.2s ease-in-out infinite,pbg 2.2s ease-out infinite}
+.pb::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:pbs 3.2s ease-in-out infinite}
+.pb.ok{background:linear-gradient(135deg,#8fd14f,#4f9a1f);animation:none;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.pb.ok::after{display:none}
+@keyframes pbp{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes pbg{0%{box-shadow:0 0 0 0 rgba(246,178,26,.65),0 10px 28px rgba(0,0,0,.45)}70%,100%{box-shadow:0 0 0 18px rgba(246,178,26,0),0 10px 28px rgba(0,0,0,.45)}}
+@keyframes pbs{0%,55%{left:-60%}100%{left:130%}}
+@media(max-width:420px){.pb{font-size:16.5px;padding:15px 20px;left:14px;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.pb,.pb::after{animation:none}}
 .ps{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
 .ps.on{display:flex}
 .pc{background:#fff;color:var(--tx);width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:22px 20px 26px;position:relative;max-height:92vh;overflow:auto}
