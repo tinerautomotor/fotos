@@ -72,13 +72,21 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
 .ga.off{opacity:0;pointer-events:none}
 .gp{left:8px}.gn{right:8px}
 @media(hover:hover) and (pointer:fine){.ga{display:block}}
-.pb{position:fixed;right:14px;bottom:16px;z-index:8;border:2px solid rgba(255,255,255,.9);border-radius:999px;padding:13px 20px;font-weight:900;font-size:16px;font-family:inherit;line-height:1.1;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);background:linear-gradient(135deg,#ffc83a,#f0731d 55%,#e4361b);box-shadow:0 0 0 0 rgba(246,178,26,.6),0 10px 28px rgba(0,0,0,.45);cursor:pointer;display:flex;align-items:center;gap:10px;overflow:hidden;max-width:calc(100vw - 28px);animation:pbp 3s ease-in-out infinite}
+.tk{position:fixed;left:0;right:0;bottom:0;z-index:7;height:calc(30px + env(safe-area-inset-bottom,0px));background:#0b0d0c;border-top:1px solid rgba(122,193,66,.55);overflow:hidden;pointer-events:none}
+.tkr{display:flex;width:max-content;height:30px;align-items:center;white-space:nowrap;animation:tkm 40s linear infinite;will-change:transform}
+.tkr span{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#aeb8aa;font-weight:600}
+.tkr i{display:inline-block;width:4px;height:4px;border-radius:50%;background:#7ac142;opacity:.55;margin:0 16px;vertical-align:middle}
+@keyframes tkm{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tkr{animation:none;width:100%;justify-content:center}.tkr .dup{display:none}}
+body{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+.pb{bottom:calc(46px + env(safe-area-inset-bottom,0px))}
+.pb{position:fixed;right:14px;z-index:8;border:2px solid rgba(255,255,255,.9);border-radius:999px;padding:13px 20px;font-weight:900;font-size:16px;font-family:inherit;line-height:1.1;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);background:linear-gradient(135deg,#ffc83a,#f0731d 55%,#e4361b);box-shadow:0 0 0 0 rgba(246,178,26,.6),0 10px 28px rgba(0,0,0,.45);cursor:pointer;display:flex;align-items:center;gap:10px;overflow:hidden;max-width:calc(100vw - 28px);animation:pbp 3s ease-in-out infinite}
 .pb::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:pbs 3.2s ease-in-out infinite}
 .pb.ok{background:linear-gradient(135deg,#8fd14f,#4f9a1f);animation:none;box-shadow:0 10px 28px rgba(0,0,0,.4)}
 .pb.ok::after{display:none}
 @keyframes pbp{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 @keyframes pbs{0%,55%{left:-60%}100%{left:130%}}
-@media(max-width:700px){.pb{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));justify-content:center;font-size:15.5px;padding:12px 16px;border-radius:16px}body.hp{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:700px){.pb{left:12px;right:12px;bottom:calc(42px + env(safe-area-inset-bottom,0px));justify-content:center;font-size:15.5px;padding:12px 16px;border-radius:16px}body.hp{padding-bottom:calc(106px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){.pb,.pb::after{animation:none}}
 .ps{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
 .ps.on{display:flex}
@@ -101,8 +109,15 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
 </head>
 <body>
 <div id="app"><div class="ld">Cargando…</div></div>
+<div class="tk" id="tk" aria-hidden="true"><div class="tkr" id="tkr"></div></div>
 <div class="lb" id="lb"><button class="x" aria-label="Cerrar">×</button><button class="p" aria-label="Anterior">‹</button><div class="trk" id="trk"></div><button class="n" aria-label="Siguiente">›</button><div class="c" id="lbc"></div></div>
 <script>
+(function(){
+  try{var T=["Neumáticos","Amortiguadores","Culatas","Embragues","Frenos","Distribución","Cambio de aceite","Pulido de faros","Diagnosis"],r=document.getElementById("tkr");
+    function half(c){var f=document.createDocumentFragment();for(var k=0;k<3;k++)T.forEach(function(t){var s=document.createElement("span");s.textContent=t;if(c||k)s.className="dup";var d=document.createElement("i");if(c||k)d.className="dup";f.appendChild(s);f.appendChild(d)});return f}
+    r.appendChild(half());var h2=half("dup");r.appendChild(h2);
+    var w=r.scrollWidth/2;if(w>0)r.style.animationDuration=Math.max(20,Math.round(w/42))+"s"}catch(_){}
+})();
 (function(){
   var API="https://rvsqufztbmmzxlajbcgs.supabase.co/functions/v1/ver";
   var app=document.getElementById("app");
