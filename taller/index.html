@@ -153,8 +153,30 @@ body{padding-bottom:40px}
 .dm li span{font-size:14px;color:#4a5a44;line-height:1.45}
 .dm .lg{margin-top:16px;padding-top:12px;border-top:1px solid #e3e9de;font-size:13px;color:#6b7a66;line-height:1.45}
 .dm .ok{display:block;width:100%;margin-top:14px;border:0;border-radius:14px;padding:13px;font-size:16px;font-weight:700;font-family:inherit;color:#0b0d0c;background:linear-gradient(#7ac142,#4f9a22);cursor:pointer}
+
+.rv{margin-top:10px;background:#fff;border-radius:18px;padding:16px 18px 14px;box-shadow:0 6px 22px rgba(0,0,0,.45);color:#14200f}
+.rv[hidden]{display:none}
+.rvh{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#6b7a66}
+.rvg{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.rvl{text-align:center;min-width:104px}
+.rvn{font-size:40px;font-weight:800;line-height:1;color:#14200f;letter-spacing:-.02em}
+.rvs{position:relative;display:block;width:90px;height:16px;margin:8px auto 0}
+.rvs svg{position:absolute;left:0;top:0;width:90px;height:16px}
+.rvs .fg{overflow:hidden;position:absolute;left:0;top:0;height:16px;width:0;transition:width .9s ease}
+.rvs .fg svg{width:90px}
+.rvs path{stroke-linejoin:round}
+.rvs .bk path{fill:none;stroke:#d9d2b6;stroke-width:1.4}
+.rvs .fg path{fill:#e3a82a;stroke:#e3a82a;stroke-width:1}
+.rvc{margin-top:8px;font-size:13px;color:#6b7a66;font-weight:600}
+.rvb{display:grid;gap:6px}
+.rvr{display:grid;grid-template-columns:12px 1fr 28px;gap:8px;align-items:center;font-size:12px;color:#6b7a66;font-weight:600}
+.rvr i{display:block;height:5px;border-radius:5px;background:#eef1ec;overflow:hidden}
+.rvr u{display:block;height:100%;width:0;border-radius:5px;background:#e3a82a;transition:width .9s ease;text-decoration:none}
+.rvr em{font-style:normal;text-align:right}
+@media (prefers-reduced-motion:reduce){.rvs .fg,.rvr u{transition:none}}
 </style></head><body><section class="view" id="v-hub"><div class="top"><img class="logo" src="logo.jpg" alt="Tinerauto Motor"><h1>Tinerauto Motor</h1><p>Taller mecánico</p><img class="seal" src="sello.jpg" alt="Premium Quality"></div>
 <div class="hub">
+<div class="rv" id="rv" hidden><p class="rvh">Opiniones de nuestros clientes</p><div class="rvg"><div class="rvl"><div class="rvn" id="rvn"></div><span class="rvs" id="rvs" role="img"></span><div class="rvc" id="rvc"></div></div><div class="rvb" id="rvb"></div></div></div>
 <a class="hb main" href="#software"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#0b0d0c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="5.5" width="15" height="10" rx="1.6"/><path d="M2.5 18.5h19"/></svg></span><span><b>Software para talleres</b><small>Conoce la herramienta con la que trabajamos</small></span><span class="ar">›</span></a>
 <div class="hb slot">Espacio para un botón</div>
 <div class="hb slot">Espacio para un botón</div>
@@ -183,5 +205,27 @@ r.appendChild(half());r.appendChild(half("dup"));var w=r.scrollWidth/2;if(w>0)r.
 </script>
 <script>(function(){function r(){var s=(location.hash||"")==="#software";document.getElementById("v-sw").hidden=!s;document.getElementById("v-hub").hidden=s;try{window.scrollTo(0,0)}catch(e){}document.title=s?"Software para talleres · Tinerauto Motor":"Tinerauto Motor"}window.addEventListener("hashchange",r);r()})();</script><div class="dmo" id="dmod" role="dialog" aria-modal="true" aria-labelledby="dmt" hidden><div class="dm"><button type="button" class="x" id="dx" aria-label="Cerrar">×</button><span class="tg">Así funciona</span><h3 id="dmt">Descuento para su próxima visita</h3><div class="big">10 €</div><p class="sub">Una forma de agradecer la confianza a tus clientes y de que vuelvan. Lo reclaman desde su enlace de fotos, sin registrarse ni descargar nada.</p><ol><li><i>1</i><div><b>El cliente lo reclama con un toque</b><span>Al abrir su enlace privado ve el botón y lo activa desde el móvil.</span></div></li><li><i>2</i><div><b>Queda asociado a su matrícula</b><span>Es único por vehículo, no acumulable y válido 12 meses desde que lo reclama.</span></div></li><li><i>3</i><div><b>Se aplica en su próxima visita</b><span>Al preparar el presupuesto, tu equipo ve que lo tiene disponible y lo aplica con un toque. Nunca supera el importe del presupuesto.</span></div></li></ol><div class="lg">Así funciona en nuestro taller. Importe y condiciones, según cada taller.</div><button type="button" class="ok" id="dok">Entendido</button></div></div>
 <script>(function(){var m=document.getElementById("dmod"),b=document.getElementById("dbtn"),last=null;if(!m||!b)return;function open(){last=document.activeElement;m.hidden=false;m.classList.add("on");document.body.style.overflow="hidden";document.getElementById("dx").focus()}function close(){m.classList.remove("on");m.hidden=true;document.body.style.overflow="";if(last&&last.focus)try{last.focus()}catch(e){}}b.addEventListener("click",open);document.getElementById("dx").addEventListener("click",close);document.getElementById("dok").addEventListener("click",close);m.addEventListener("click",function(e){if(e.target===m)close()});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("on"))close();if(e.key==="Tab"&&m.classList.contains("on")){var f=m.querySelectorAll("button"),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});window.addEventListener("hashchange",function(){if(m.classList.contains("on"))close()})})();</script>
+<script>(function(){
+var API="https://rvsqufztbmmzxlajbcgs.supabase.co/functions/v1/valoraciones?stats=1",MIN=10;
+var box=document.getElementById("rv");if(!box)return;
+var NS="http://www.w3.org/2000/svg";
+function stars(cls){var s=document.createElementNS(NS,"svg");s.setAttribute("viewBox","0 0 90 16");s.setAttribute("aria-hidden","true");if(cls)s.setAttribute("class",cls);
+ var h="";for(var i=0;i<5;i++){var cx=8+i*18.5,cy=8.4,R=7.2,r=3.1,pts=[];for(var k=0;k<10;k++){var a=-Math.PI/2+k*Math.PI/5,rr=k%2?r:R;pts.push((cx+rr*Math.cos(a)).toFixed(2)+" "+(cy+rr*Math.sin(a)).toFixed(2))}h+='<path d="M'+pts.join(" L")+' Z"/>'}
+ s.innerHTML=h;return s}
+function put(d){
+ var n=+d.n||0;if(n<MIN)return;
+ var avg=+d.avg||0,D=d.d||{};
+ document.getElementById("rvn").textContent=avg.toFixed(1).replace(".",",");
+ var sv=document.getElementById("rvs");sv.textContent="";sv.setAttribute("aria-label","Media de "+avg.toFixed(1).replace(".",",")+" sobre 5");
+ var bk=stars("bk"),wrap=document.createElement("span");wrap.className="fg";wrap.appendChild(stars());
+ var f=document.createElement("span");f.className="bk";f.style.cssText="position:absolute;left:0;top:0";f.appendChild(bk);sv.appendChild(f);sv.appendChild(wrap);
+ document.getElementById("rvc").textContent=n+(n===1?" valoración":" valoraciones");
+ var b=document.getElementById("rvb");b.textContent="";var us=[];
+ for(var i=5;i>=1;i--){var c=+D[i]||0,row=document.createElement("div");row.className="rvr";var a=document.createElement("span");a.textContent=i;var tr=document.createElement("i"),u=document.createElement("u");tr.appendChild(u);var e=document.createElement("em");e.textContent=c;row.appendChild(a);row.appendChild(tr);row.appendChild(e);b.appendChild(row);us.push([u,Math.round(c*100/n)])}
+ box.hidden=false;
+ requestAnimationFrame(function(){requestAnimationFrame(function(){wrap.style.width=(avg/5*100)+"%";us.forEach(function(x){x[0].style.width=x[1]+"%"})})});
+}
+try{fetch(API).then(function(r){return r.json()}).then(put).catch(function(){})}catch(e){}
+})();</script>
 </body>
 </html>

@@ -105,6 +105,19 @@ body{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
 .pc .x{position:absolute;right:12px;top:10px;border:0;background:#eef0ec;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}
 .pc .ok{background:#eef8e6;border:2px solid var(--g);border-radius:14px;padding:14px;margin:12px 0;font-size:16px}
 .pc .lg{font-size:12.5px;color:#6b7a66;margin-top:10px}
+
+.rt{text-align:center;padding:16px 14px 18px}
+.rt h2{justify-content:center}
+.rt p.rs{margin:-4px 8px 12px;font-size:14px;color:#6b7a66;line-height:1.4}
+.rt .st5{display:flex;justify-content:center;gap:4px}
+.rt .st5 button{appearance:none;border:0;background:none;padding:4px;cursor:pointer;line-height:0;border-radius:10px;-webkit-tap-highlight-color:transparent}
+.rt .st5 button:focus-visible{outline:3px solid var(--g);outline-offset:1px}
+.rt .st5 svg{width:40px;height:40px;display:block;transition:transform .12s}
+.rt .st5 svg path{fill:none;stroke:#cfc29a;stroke-width:2.6;stroke-linejoin:round;transition:fill .15s,stroke .15s}
+.rt .st5 button.on svg path{fill:#e3a82a;stroke:#e3a82a}
+.rt .st5 button:active svg{transform:scale(.92)}
+.rt .rm{min-height:20px;margin:10px 0 0;font-size:14px;font-weight:600;color:#3f7a1b}
+.rt .rm.er{color:#a33}
 </style>
 </head>
 <body>
@@ -211,6 +224,32 @@ body{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
     if(p.state==="claimed")done(p.until);else offer();
     document.body.appendChild(b);document.body.appendChild(ps);document.body.classList.add("hp");
   }
+  function rateCard(){
+    var RAPI="https://rvsqufztbmmzxlajbcgs.supabase.co/functions/v1/valoraciones";
+    var c=el("div","card rt");c.appendChild(el("h2",null,"Puntúa nuestro servicio"));
+    c.appendChild(el("p","rs","Tu opinión nos ayuda a seguir mejorando. Solo te llevará un toque."));
+    var row=el("div","st5");row.setAttribute("role","radiogroup");row.setAttribute("aria-label","Puntuación de 1 a 5 estrellas");
+    var msg=el("div","rm");msg.setAttribute("aria-live","polite");
+    var bs=[],cur=0,busy=false;
+    function paint(n){bs.forEach(function(b,i){b.classList.toggle("on",i<n);b.setAttribute("aria-checked",String(i+1===n))})}
+    function mk(i){
+      var b=el("button");b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked","false");b.setAttribute("aria-label",i+(i===1?" estrella":" estrellas"));
+      b.appendChild(svg('<path d="M24 4.5l6.1 12.6 13.8 1.9-10 9.7 2.4 13.7L24 35.8 11.7 42.4l2.4-13.7-10-9.7 13.8-1.9z"/>'));
+      b.onclick=function(){
+        if(busy)return;var prev=cur,upd=prev>0;cur=i;paint(i);busy=true;msg.className="rm";msg.textContent="Guardando…";
+        fetch(RAPI+"?c="+encodeURIComponent(code)+"&r="+i,{method:"POST"}).then(function(r){return r.json()}).then(function(j){
+          busy=false;if(j&&j.ok){msg.className="rm";msg.textContent=upd?"Valoración actualizada. ¡Gracias!":"¡Gracias por tu valoración!"}
+          else{cur=prev;paint(prev);msg.className="rm er";msg.textContent="No se ha podido guardar. Inténtalo de nuevo."}
+        }).catch(function(){busy=false;cur=prev;paint(prev);msg.className="rm er";msg.textContent="Sin conexión. Inténtalo de nuevo."});
+      };
+      return b}
+    for(var i=1;i<=5;i++){var b=mk(i);bs.push(b);row.appendChild(b)}
+    c.appendChild(row);c.appendChild(msg);
+    fetch(RAPI+"?c="+encodeURIComponent(code)).then(function(r){return r.json()}).then(function(j){
+      if(j&&j.ok&&j.stars&&!busy){cur=j.stars;paint(cur);msg.textContent="Ya nos has valorado. ¡Gracias!"}
+    }).catch(function(){});
+    return c;
+  }
   function show(d){
     app.textContent="";
     var top=el("div","top");top.appendChild(logo(d.site));top.appendChild(el("h1",null,"Fotos de su revisión"));top.appendChild(el("p",null,"Revisión de su vehículo en nuestro taller"));
@@ -239,6 +278,7 @@ body{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
       wr.appendChild(bp);wr.appendChild(bn);
       c2.appendChild(wr);w.appendChild(c2);
     }else if(!a4){var c3=el("div","card");c3.appendChild(el("p",null,"Todavía no hay fotos disponibles."));w.appendChild(c3)}
+    try{w.appendChild(rateCard())}catch(_){}
     app.appendChild(w);app.appendChild(links(d.site));try{promo(d)}catch(_){}
   }
   if(!/^[a-z0-9]{8,48}$/.test(code)){
