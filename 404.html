@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Un momento…</title></head>
+<body style="font:16px system-ui,sans-serif;margin:32px;color:#222">
+<p id="m">Un momento…</p>
+<script>
+// Red de seguridad: si una dirección antigua de fotos llega a esta página vieja, se lleva a la plataforma nueva con el mismo código.
+(function () {
+  var p = location.pathname.replace(/\/+$/, "").toLowerCase(), q = location.search, B = "https://levelbox.app", d = B + "/galeria";
+  if (/^\/galeria(\.html)?$/.test(p)) d = B + "/galeria" + q;
+  else if (/^\/enlace(\.html)?$/.test(p)) d = B + "/enlace" + q;
+  location.replace(d);
+})();
+</script>
+<noscript><p>Abre <a href="https://levelbox.app/galeria">levelbox.app</a>.</p></noscript>
+</body></html>
